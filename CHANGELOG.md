@@ -1,3 +1,10 @@
+# [1.5.0](https://github.com/bundleglobal/bundlesocial-n8n/compare/v1.4.0...v1.5.0) (2026-12-17)
+
+
+### Features
+
+* Threads and Snapchat resources, tagged posts, collab invites and TikTok Shop ([#7](https://github.com/bundleglobal/bundlesocial-n8n/issues/7)) ([0fe3b47](https://github.com/bundleglobal/bundlesocial-n8n/commit/0fe3b47602a6fd8f7ded916ecd34f804aa1e915e))
+
 # [1.4.0](https://github.com/bundleglobal/bundlesocial-n8n/compare/v1.3.0...v1.4.0) (2026-11-24)
 
 
