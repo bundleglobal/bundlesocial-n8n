@@ -61,7 +61,7 @@ The node can be attached to an AI Agent as a tool. On self-hosted n8n set `N8N_C
 
 <!-- operations:start -->
 
-202 operations across 27 resources, generated from the bundle.social OpenAPI spec.
+219 operations across 29 resources, generated from the bundle.social OpenAPI spec.
 
 <details>
 <summary><b>Analytics</b> (7)</summary>
@@ -122,12 +122,14 @@ The node can be attached to an AI Agent as a tool. On self-hosted n8n set `N8N_C
 </details>
 
 <details>
-<summary><b>Comment</b> (6)</summary>
+<summary><b>Comment</b> (8)</summary>
 
 | Operation | Endpoint |
 |---|---|
 | Create | `POST /api/v1/comment/` |
 | Delete | `DELETE /api/v1/comment/{id}` |
+| Discover Threads | `GET /api/v1/comment/discover/threads` |
+| Discover Threads Mentions | `GET /api/v1/comment/discover/threads/mentions` |
 | Get | `GET /api/v1/comment/{id}` |
 | Get Many | `GET /api/v1/comment/` |
 | Retry | `POST /api/v1/comment/{id}/retry` |
@@ -186,7 +188,7 @@ The node can be attached to an AI Agent as a tool. On self-hosted n8n set `N8N_C
 </details>
 
 <details>
-<summary><b>Facebook</b> (15)</summary>
+<summary><b>Facebook</b> (16)</summary>
 
 | Operation | Endpoint |
 |---|---|
@@ -200,6 +202,7 @@ The node can be attached to an AI Agent as a tool. On self-hosted n8n set `N8N_C
 | Get Recommendation Import by ID | `GET /api/v1/misc/facebook/recommendations/import/{importId}` |
 | Get Recommendation Imports | `GET /api/v1/misc/facebook/recommendations/import` |
 | Get Recommendations | `GET /api/v1/misc/facebook/recommendations` |
+| Get Tagged Posts | `GET /api/v1/misc/facebook/tagged-posts` |
 | Get Text Format Presets | `GET /api/v1/misc/facebook/text-format-presets` |
 | Import Recommendations | `POST /api/v1/misc/facebook/recommendations/import` |
 | Reply to Recommendation | `PUT /api/v1/misc/facebook/recommendations/{recommendationId}/reply` |
@@ -244,13 +247,16 @@ The node can be attached to an AI Agent as a tool. On self-hosted n8n set `N8N_C
 </details>
 
 <details>
-<summary><b>Instagram</b> (5)</summary>
+<summary><b>Instagram</b> (8)</summary>
 
 | Operation | Endpoint |
 |---|---|
 | Delete Comment | `DELETE /api/v1/misc/instagram/comment` |
 | Delete Post | `DELETE /api/v1/misc/instagram/post` |
 | Discover Business Account | `GET /api/v1/misc/instagram/tags` |
+| Get Collab Invites | `GET /api/v1/misc/instagram/collab-invites` |
+| Get Tagged Media | `GET /api/v1/misc/instagram/tagged-media` |
+| Respond to Collab Invite | `POST /api/v1/misc/instagram/collab-invites` |
 | Search Audio | `GET /api/v1/misc/instagram/audio` |
 | Search Locations | `GET /api/v1/misc/instagram/locations` |
 
@@ -377,6 +383,15 @@ The node can be attached to an AI Agent as a tool. On self-hosted n8n set `N8N_C
 </details>
 
 <details>
+<summary><b>Snapchat</b> (1)</summary>
+
+| Operation | Endpoint |
+|---|---|
+| Delete Post | `DELETE /api/v1/misc/snapchat/post` |
+
+</details>
+
+<details>
 <summary><b>Social Account</b> (13)</summary>
 
 | Operation | Endpoint |
@@ -411,16 +426,34 @@ The node can be attached to an AI Agent as a tool. On self-hosted n8n set `N8N_C
 </details>
 
 <details>
-<summary><b>TikTok</b> (8)</summary>
+<summary><b>Threads</b> (6)</summary>
 
 | Operation | Endpoint |
 |---|---|
+| Delete Comment | `DELETE /api/v1/misc/threads/comment` |
+| Delete Post | `DELETE /api/v1/misc/threads/post` |
+| Get Profile | `GET /api/v1/misc/threads/profile` |
+| Get Trend Posts | `GET /api/v1/misc/threads/trending/posts` |
+| Get Trending Topics | `GET /api/v1/misc/threads/trending` |
+| Search Locations | `GET /api/v1/misc/threads/locations` |
+
+</details>
+
+<details>
+<summary><b>TikTok</b> (12)</summary>
+
+| Operation | Endpoint |
+|---|---|
+| Connect Shop | `POST /api/v1/misc/tiktok/shop/connect` |
 | Delete Comment | `DELETE /api/v1/misc/tiktok/comment` |
 | Disable Ad Authorization | `DELETE /api/v1/misc/tiktok/ad-authorization` |
+| Disconnect Shop | `DELETE /api/v1/misc/tiktok/shop` |
 | Enable Ad Authorization | `POST /api/v1/misc/tiktok/ad-authorization` |
 | Extend Ad Authorization | `POST /api/v1/misc/tiktok/ad-authorization/extend` |
 | Get Ad Authorization | `GET /api/v1/misc/tiktok/ad-authorization` |
 | Get Post Settings | `GET /api/v1/misc/tiktok/post-settings` |
+| Get Shop Products | `GET /api/v1/misc/tiktok/shop/products` |
+| Get Shop Status | `GET /api/v1/misc/tiktok/shop` |
 | Get Trending Commercial Music | `GET /api/v1/misc/tiktok/cml/trending-list` |
 | Search Locations | `GET /api/v1/misc/tiktok/locations` |
 

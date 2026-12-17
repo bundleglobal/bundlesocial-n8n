@@ -19,6 +19,70 @@ export const instagramOperations: Record<string, OperationSpec> = {
 			},
 		],
 	},
+	getTaggedMedia: {
+		method: 'GET',
+		path: '/api/v1/misc/instagram/tagged-media',
+		params: [
+			{
+				name: 'teamId',
+				in: 'query',
+				key: 'teamId',
+			},
+		],
+		pagination: {
+			type: 'token',
+			itemsKey: 'items',
+			pageSize: 100,
+			sizeParam: 'limit',
+			tokenParam: 'cursor',
+			nextTokenKey: 'nextCursor',
+		},
+	},
+	getCollabInvites: {
+		method: 'GET',
+		path: '/api/v1/misc/instagram/collab-invites',
+		params: [
+			{
+				name: 'teamId',
+				in: 'query',
+				key: 'teamId',
+			},
+		],
+		pagination: {
+			type: 'token',
+			itemsKey: 'items',
+			pageSize: 100,
+			sizeParam: 'limit',
+			tokenParam: 'cursor',
+			nextTokenKey: 'nextCursor',
+		},
+	},
+	respondToCollabInvite: {
+		method: 'POST',
+		path: '/api/v1/misc/instagram/collab-invites',
+		params: [
+			{
+				name: 'jsonBody',
+				in: 'jsonBody',
+			},
+			{
+				name: 'teamId',
+				in: 'body',
+				key: 'teamId',
+			},
+			{
+				name: 'mediaId',
+				in: 'body',
+				key: 'mediaId',
+			},
+			{
+				name: 'accept',
+				in: 'body',
+				key: 'accept',
+			},
+		],
+		body: 'json',
+	},
 	searchLocations: {
 		method: 'GET',
 		path: '/api/v1/misc/instagram/locations',
@@ -125,19 +189,37 @@ export const instagramProperties: INodeProperties[] = [
 				name: 'Delete Comment',
 				value: 'deleteComment',
 				description: 'Permanently delete a published Instagram comment',
-				action: 'Delete an comment',
+				action: 'Delete a comment',
 			},
 			{
 				name: 'Delete Post',
 				value: 'deletePost',
 				description: 'Permanently delete a published Instagram post, reel, story or carousel',
-				action: 'Delete an post',
+				action: 'Delete a post',
 			},
 			{
 				name: 'Discover Business Account',
 				value: 'discoverBusinessAccount',
 				description: 'Checks if an Instagram user exists and returns their public profile data',
 				action: 'Search for business or creator user by username',
+			},
+			{
+				name: 'Get Collab Invites',
+				value: 'getCollabInvites',
+				description: 'Returns pending invites from other accounts to be a collaborator on their post, reel or carousel',
+				action: 'List pending collaboration invites',
+			},
+			{
+				name: 'Get Tagged Media',
+				value: 'getTaggedMedia',
+				description: 'Returns public posts by other accounts in which the team\'s Instagram account is tagged (Instagram\'s /tags edge), newest first',
+				action: 'List media the account is tagged in',
+			},
+			{
+				name: 'Respond to Collab Invite',
+				value: 'respondToCollabInvite',
+				description: 'Accepts (accept: true) or declines (accept: false) a pending invite listed by GET /collab-invites',
+				action: 'Accept or decline a collaboration invite',
 			},
 			{
 				name: 'Search Audio',
@@ -184,6 +266,184 @@ export const instagramProperties: INodeProperties[] = [
 		},
 		default: '',
 		description: 'Instagram username to search for',
+	},
+	{
+		displayName: 'Team Name or ID',
+		name: 'teamId',
+		type: 'options',
+		required: true,
+		typeOptions: {
+			loadOptionsMethod: 'getTeams',
+		},
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['getTaggedMedia'],
+			},
+		},
+		default: '',
+		description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['getTaggedMedia'],
+			},
+		},
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		typeOptions: {
+			minValue: 1,
+		},
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['getTaggedMedia'],
+				returnAll: [false],
+			},
+		},
+		default: 50,
+		description: 'Max number of results to return',
+	},
+	{
+		displayName: 'Team Name or ID',
+		name: 'teamId',
+		type: 'options',
+		required: true,
+		typeOptions: {
+			loadOptionsMethod: 'getTeams',
+		},
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['getCollabInvites'],
+			},
+		},
+		default: '',
+		description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['getCollabInvites'],
+			},
+		},
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		typeOptions: {
+			minValue: 1,
+		},
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['getCollabInvites'],
+				returnAll: [false],
+			},
+		},
+		default: 50,
+		description: 'Max number of results to return',
+	},
+	{
+		displayName: 'Specify Body',
+		name: 'bodyInput',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['respondToCollabInvite'],
+			},
+		},
+		options: [
+			{
+				name: 'Using Fields Below',
+				value: 'fields',
+			},
+			{
+				name: 'Using JSON',
+				value: 'json',
+			},
+		],
+		default: 'fields',
+	},
+	{
+		displayName: 'JSON Body',
+		name: 'jsonBody',
+		type: 'json',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['respondToCollabInvite'],
+				bodyInput: ['json'],
+			},
+		},
+		default: '{}',
+		description: 'Full request body. See https://info.bundle.social/api-reference/introduction for the schema.',
+	},
+	{
+		displayName: 'Team Name or ID',
+		name: 'teamId',
+		type: 'options',
+		required: true,
+		typeOptions: {
+			loadOptionsMethod: 'getTeams',
+		},
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['respondToCollabInvite'],
+				bodyInput: ['fields'],
+			},
+		},
+		default: '',
+		description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+	},
+	{
+		displayName: 'Media ID',
+		name: 'mediaId',
+		type: 'string',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['respondToCollabInvite'],
+				bodyInput: ['fields'],
+			},
+		},
+		default: '',
+		description: '<code>mediaId</code> from the invites list',
+	},
+	{
+		displayName: 'Accept',
+		name: 'accept',
+		type: 'boolean',
+		displayOptions: {
+			show: {
+				resource: ['instagram'],
+				operation: ['respondToCollabInvite'],
+				bodyInput: ['fields'],
+			},
+		},
+		default: false,
+		description: 'Whether to true accepts the invite, false declines it',
 	},
 	{
 		displayName: 'Team Name or ID',

@@ -44,7 +44,8 @@ export interface ParamMapping {
 
 /**
  * How a list operation pages behind Return All + Limit.
- * offset: `offset` + `limit`; page: `page` + `sizeParam`; token: `pageToken` from the previous `nextPageToken`.
+ * offset: `offset` + `limit`; page: `page` + `sizeParam`; token: `pageToken` from the previous `nextPageToken`
+ * (or `tokenParam` from `nextTokenKey`, e.g. `cursor` from `nextCursor`).
  */
 export interface Pagination {
 	type: 'offset' | 'page' | 'token';
@@ -54,6 +55,9 @@ export interface Pagination {
 	pageSize: number;
 	// Query parameter carrying the page size, for page and token pagination.
 	sizeParam?: string;
+	// Token pagination only: query parameter and response key, when not `pageToken` / `nextPageToken`.
+	tokenParam?: string;
+	nextTokenKey?: string;
 }
 
 export interface OperationSpec {

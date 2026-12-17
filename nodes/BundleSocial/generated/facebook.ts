@@ -26,6 +26,25 @@ export const facebookOperations: Record<string, OperationSpec> = {
 			},
 		],
 	},
+	getTaggedPosts: {
+		method: 'GET',
+		path: '/api/v1/misc/facebook/tagged-posts',
+		params: [
+			{
+				name: 'teamId',
+				in: 'query',
+				key: 'teamId',
+			},
+		],
+		pagination: {
+			type: 'token',
+			itemsKey: 'items',
+			pageSize: 100,
+			sizeParam: 'limit',
+			tokenParam: 'cursor',
+			nextTokenKey: 'nextCursor',
+		},
+	},
 	getTextFormatPresets: {
 		method: 'GET',
 		path: '/api/v1/misc/facebook/text-format-presets',
@@ -327,7 +346,7 @@ export const facebookProperties: INodeProperties[] = [
 			{
 				name: 'Edit Post',
 				value: 'editPost',
-				description: 'Update the message/content of a published Facebook post or reel',
+				description: 'Update the message/content of a published Facebook post or reel, or add/remove Facebook\'s AI-generated label with isAiGenerated',
 				action: 'Edit an existing post',
 			},
 			{
@@ -359,6 +378,12 @@ export const facebookProperties: INodeProperties[] = [
 				value: 'getRecommendations',
 				description: 'List the Facebook Page recommendations pulled in by an import, with paging and your remaining import capacity',
 				action: 'List imported recommendations',
+			},
+			{
+				name: 'Get Tagged Posts',
+				value: 'getTaggedPosts',
+				description: 'Returns public posts in which the team\'s Facebook Page is tagged (the Page\'s /tagged edge), newest first',
+				action: 'List posts the page is tagged in',
 			},
 			{
 				name: 'Get Text Format Presets',
@@ -449,6 +474,53 @@ export const facebookProperties: INodeProperties[] = [
 		],
 		default: {},
 		placeholder: 'Add Option',
+	},
+	{
+		displayName: 'Team Name or ID',
+		name: 'teamId',
+		type: 'options',
+		required: true,
+		typeOptions: {
+			loadOptionsMethod: 'getTeams',
+		},
+		displayOptions: {
+			show: {
+				resource: ['facebook'],
+				operation: ['getTaggedPosts'],
+			},
+		},
+		default: '',
+		description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		displayOptions: {
+			show: {
+				resource: ['facebook'],
+				operation: ['getTaggedPosts'],
+			},
+		},
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		typeOptions: {
+			minValue: 1,
+		},
+		displayOptions: {
+			show: {
+				resource: ['facebook'],
+				operation: ['getTaggedPosts'],
+				returnAll: [false],
+			},
+		},
+		default: 50,
+		description: 'Max number of results to return',
 	},
 	{
 		displayName: 'Team Name or ID',
@@ -949,6 +1021,13 @@ export const facebookProperties: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'The updated message/text content of the post',
+			},
+			{
+				displayName: 'Is AI Generated',
+				name: 'isAiGenerated',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to add Facebook\'s AI-generated disclosure (AI info label) to the post, false to remove it. Omit to leave it unchanged. Works for photo, video and text posts.',
 			},
 		],
 		default: {},

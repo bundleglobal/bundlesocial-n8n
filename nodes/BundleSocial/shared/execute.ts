@@ -291,7 +291,7 @@ async function uploadLargeFile(
 async function paginate(
 	this: IExecuteFunctions,
 	spec: OperationSpec,
-	{ type, itemsKey, pageSize, sizeParam }: Pagination,
+	{ type, itemsKey, pageSize, sizeParam, tokenParam = 'pageToken', nextTokenKey = 'nextPageToken' }: Pagination,
 	endpoint: string,
 	qs: IDataObject,
 	itemIndex: number,
@@ -313,7 +313,7 @@ async function paginate(
 		} else {
 			if (sizeParam) pageQs[sizeParam] = requested;
 			if (type === 'page') pageQs.page = page;
-			else if (pageToken) pageQs.pageToken = pageToken;
+			else if (pageToken) pageQs[tokenParam] = pageToken;
 		}
 
 		const response = await bundleSocialApiRequest.call(this, spec.method, endpoint, { qs: pageQs, itemIndex });
@@ -333,7 +333,7 @@ async function paginate(
 			if (totalPages !== undefined ? page >= totalPages : items.length < requested) break;
 			page++;
 		} else {
-			const next = typeof body.nextPageToken === 'string' ? body.nextPageToken : '';
+			const next = typeof body[nextTokenKey] === 'string' ? (body[nextTokenKey] as string) : '';
 			if (!next || next === pageToken) break;
 			pageToken = next;
 		}
