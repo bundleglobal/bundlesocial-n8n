@@ -183,6 +183,23 @@ describe('internal pagination', () => {
 		assert.equal(output.length, 150);
 	});
 
+	it('follows nextCursor and stops when it runs out', async () => {
+		const { requests, output } = await run(
+			{ resource: 'facebook', operation: 'getTaggedPosts', teamId: 't', returnAll: true },
+			{
+				responses: [
+					{ items: ids(3, 'a'), nextCursor: 'cur-2' },
+					{ items: ids(2, 'b'), nextCursor: null },
+				],
+			},
+		);
+		assert.deepEqual(
+			requests.map((r) => r.qs.cursor),
+			[undefined, 'cur-2'],
+		);
+		assert.equal(output.length, 5);
+	});
+
 	it('pages offset lists that return a bare array without a total', async () => {
 		const { requests, output } = await run(
 			{ resource: 'upload', operation: 'getAll', returnAll: true },

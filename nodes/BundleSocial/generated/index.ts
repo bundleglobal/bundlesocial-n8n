@@ -22,8 +22,10 @@ import { postCsvImportOperations, postCsvImportProperties } from './postCsvImpor
 import { postHistoryImportOperations, postHistoryImportProperties } from './postHistoryImport';
 import { redditOperations, redditProperties } from './reddit';
 import { slackOperations, slackProperties } from './slack';
+import { snapchatOperations, snapchatProperties } from './snapchat';
 import { socialAccountOperations, socialAccountProperties } from './socialAccount';
 import { teamOperations, teamProperties } from './team';
+import { threadsOperations, threadsProperties } from './threads';
 import { tiktokOperations, tiktokProperties } from './tiktok';
 import { twitterOperations, twitterProperties } from './twitter';
 import { uploadOperations, uploadProperties } from './upload';
@@ -51,8 +53,10 @@ export const operationSpecs: Record<string, Record<string, OperationSpec>> = {
 	postHistoryImport: postHistoryImportOperations,
 	reddit: redditOperations,
 	slack: slackOperations,
+	snapchat: snapchatOperations,
 	socialAccount: socialAccountOperations,
 	team: teamOperations,
+	threads: threadsOperations,
 	tiktok: tiktokOperations,
 	twitter: twitterOperations,
 	upload: uploadOperations,
@@ -151,12 +155,21 @@ export const nodeProperties: INodeProperties[] = [
 				value: 'slack',
 			},
 			{
+				name: 'Snapchat',
+				value: 'snapchat',
+			},
+			{
 				name: 'Social Account',
 				value: 'socialAccount',
 			},
 			{
 				name: 'Team',
 				value: 'team',
+			},
+			{
+				// eslint-disable-next-line n8n-nodes-base/node-param-resource-with-plural-option
+				name: 'Threads',
+				value: 'threads',
 			},
 			{
 				name: 'TikTok',
@@ -198,8 +211,10 @@ export const nodeProperties: INodeProperties[] = [
 	...postHistoryImportProperties,
 	...redditProperties,
 	...slackProperties,
+	...snapchatProperties,
 	...socialAccountProperties,
 	...teamProperties,
+	...threadsProperties,
 	...tiktokProperties,
 	...twitterProperties,
 	...uploadProperties,

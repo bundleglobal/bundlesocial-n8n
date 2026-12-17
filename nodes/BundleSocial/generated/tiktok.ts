@@ -19,6 +19,72 @@ export const tiktokOperations: Record<string, OperationSpec> = {
 			},
 		],
 	},
+	connectShop: {
+		method: 'POST',
+		path: '/api/v1/misc/tiktok/shop/connect',
+		params: [
+			{
+				name: 'jsonBody',
+				in: 'jsonBody',
+			},
+			{
+				name: 'teamId',
+				in: 'body',
+				key: 'teamId',
+			},
+			{
+				name: 'redirectUrl',
+				in: 'body',
+				key: 'redirectUrl',
+			},
+		],
+		body: 'json',
+	},
+	getShopStatus: {
+		method: 'GET',
+		path: '/api/v1/misc/tiktok/shop',
+		params: [
+			{
+				name: 'teamId',
+				in: 'query',
+				key: 'teamId',
+			},
+		],
+	},
+	disconnectShop: {
+		method: 'DELETE',
+		path: '/api/v1/misc/tiktok/shop',
+		params: [
+			{
+				name: 'jsonBody',
+				in: 'jsonBody',
+			},
+			{
+				name: 'teamId',
+				in: 'body',
+				key: 'teamId',
+			},
+		],
+		body: 'json',
+	},
+	getShopProducts: {
+		method: 'GET',
+		path: '/api/v1/misc/tiktok/shop/products',
+		params: [
+			{
+				name: 'teamId',
+				in: 'query',
+				key: 'teamId',
+			},
+		],
+		pagination: {
+			type: 'token',
+			itemsKey: 'items',
+			pageSize: 100,
+			tokenParam: 'cursor',
+			nextTokenKey: 'nextCursor',
+		},
+	},
 	getTrendingCommercialMusic: {
 		method: 'GET',
 		path: '/api/v1/misc/tiktok/cml/trending-list',
@@ -171,6 +237,12 @@ export const tiktokProperties: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Connect Shop',
+				value: 'connectShop',
+				description: 'Coming soon: TikTok Shop is not enabled yet while TikTok reviews our app, so this endpoint answers 503 for now',
+				action: 'Link a shop creator to the team account',
+			},
+			{
 				name: 'Delete Comment',
 				value: 'deleteComment',
 				description: 'Delete a published TikTok comment',
@@ -181,6 +253,12 @@ export const tiktokProperties: INodeProperties[] = [
 				value: 'disableAdAuthorization',
 				description: 'Turns off the "Ad authorization" setting of a TikTok post',
 				action: 'Disable ad authorization for a post',
+			},
+			{
+				name: 'Disconnect Shop',
+				value: 'disconnectShop',
+				description: 'Coming soon: TikTok Shop is not enabled yet while TikTok reviews our app, so this endpoint answers 503 for now',
+				action: 'Unlink the shop creator from the team account',
 			},
 			{
 				name: 'Enable Ad Authorization',
@@ -205,6 +283,18 @@ export const tiktokProperties: INodeProperties[] = [
 				value: 'getPostSettings',
 				description: 'Returns the privacy levels, interaction settings (comments, duet, stitch) and maximum video duration the connected TikTok account allows, read live from TikTok',
 				action: 'Get the posting options of an account',
+			},
+			{
+				name: 'Get Shop Products',
+				value: 'getShopProducts',
+				description: 'Coming soon: TikTok Shop is not enabled yet while TikTok reviews our app, so this endpoint answers 503 for now',
+				action: 'List shop products the creator can promote',
+			},
+			{
+				name: 'Get Shop Status',
+				value: 'getShopStatus',
+				description: 'Coming soon: TikTok Shop is not enabled yet while TikTok reviews our app, so this endpoint answers 503 for now',
+				action: 'Get the shop link of the team account',
 			},
 			{
 				name: 'Get Trending Commercial Music',
@@ -251,6 +341,196 @@ export const tiktokProperties: INodeProperties[] = [
 		},
 		default: '',
 		description: 'Free-text query used to search TikTok location tags',
+	},
+	{
+		displayName: 'Specify Body',
+		name: 'bodyInput',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['connectShop'],
+			},
+		},
+		options: [
+			{
+				name: 'Using Fields Below',
+				value: 'fields',
+			},
+			{
+				name: 'Using JSON',
+				value: 'json',
+			},
+		],
+		default: 'fields',
+	},
+	{
+		displayName: 'JSON Body',
+		name: 'jsonBody',
+		type: 'json',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['connectShop'],
+				bodyInput: ['json'],
+			},
+		},
+		default: '{}',
+		description: 'Full request body. See https://info.bundle.social/api-reference/introduction for the schema.',
+	},
+	{
+		displayName: 'Team Name or ID',
+		name: 'teamId',
+		type: 'options',
+		required: true,
+		typeOptions: {
+			loadOptionsMethod: 'getTeams',
+		},
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['connectShop'],
+				bodyInput: ['fields'],
+			},
+		},
+		default: '',
+		description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+	},
+	{
+		displayName: 'Redirect URL',
+		name: 'redirectUrl',
+		type: 'string',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['connectShop'],
+				bodyInput: ['fields'],
+			},
+		},
+		default: '',
+		placeholder: 'https://example.com',
+		description: 'Where to send the user after TikTok Shop authorization',
+	},
+	{
+		displayName: 'Team Name or ID',
+		name: 'teamId',
+		type: 'options',
+		required: true,
+		typeOptions: {
+			loadOptionsMethod: 'getTeams',
+		},
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['getShopStatus'],
+			},
+		},
+		default: '',
+		description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+	},
+	{
+		displayName: 'Specify Body',
+		name: 'bodyInput',
+		type: 'options',
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['disconnectShop'],
+			},
+		},
+		options: [
+			{
+				name: 'Using Fields Below',
+				value: 'fields',
+			},
+			{
+				name: 'Using JSON',
+				value: 'json',
+			},
+		],
+		default: 'fields',
+	},
+	{
+		displayName: 'JSON Body',
+		name: 'jsonBody',
+		type: 'json',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['disconnectShop'],
+				bodyInput: ['json'],
+			},
+		},
+		default: '{}',
+		description: 'Full request body. See https://info.bundle.social/api-reference/introduction for the schema.',
+	},
+	{
+		displayName: 'Team Name or ID',
+		name: 'teamId',
+		type: 'options',
+		required: true,
+		typeOptions: {
+			loadOptionsMethod: 'getTeams',
+		},
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['disconnectShop'],
+				bodyInput: ['fields'],
+			},
+		},
+		default: '',
+		description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+	},
+	{
+		displayName: 'Team Name or ID',
+		name: 'teamId',
+		type: 'options',
+		required: true,
+		typeOptions: {
+			loadOptionsMethod: 'getTeams',
+		},
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['getShopProducts'],
+			},
+		},
+		default: '',
+		description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['getShopProducts'],
+			},
+		},
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		typeOptions: {
+			minValue: 1,
+		},
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['getShopProducts'],
+				returnAll: [false],
+			},
+		},
+		default: 50,
+		description: 'Max number of results to return',
 	},
 	{
 		displayName: 'Team Name or ID',
@@ -474,9 +754,82 @@ export const tiktokProperties: INodeProperties[] = [
 						name: '30 Day',
 						value: '30DAY',
 					},
+					{
+						name: '90 Day',
+						value: '90DAY',
+					},
 				],
 				default: '7DAY',
 				description: 'Timeframe for popular tracks ranking',
+			},
+			{
+				displayName: 'Country Code',
+				name: 'countryCode',
+				type: 'options',
+				options: [
+					{
+						name: 'Au',
+						value: 'AU',
+					},
+					{
+						name: 'Br',
+						value: 'BR',
+					},
+					{
+						name: 'Ca',
+						value: 'CA',
+					},
+					{
+						name: 'De',
+						value: 'DE',
+					},
+					{
+						name: 'Es',
+						value: 'ES',
+					},
+					{
+						name: 'Fr',
+						value: 'FR',
+					},
+					{
+						name: 'Gb',
+						value: 'GB',
+					},
+					{
+						name: 'It',
+						value: 'IT',
+					},
+					{
+						name: 'Jp',
+						value: 'JP',
+					},
+					{
+						name: 'Kr',
+						value: 'KR',
+					},
+					{
+						name: 'Mx',
+						value: 'MX',
+					},
+					{
+						name: 'Nl',
+						value: 'NL',
+					},
+					{
+						name: 'Pl',
+						value: 'PL',
+					},
+					{
+						name: 'Se',
+						value: 'SE',
+					},
+					{
+						name: 'Us',
+						value: 'US',
+					},
+				],
+				default: 'US',
+				description: 'Country to rank tracks in',
 			},
 		],
 		default: {},

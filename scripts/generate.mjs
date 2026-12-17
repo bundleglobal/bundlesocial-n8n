@@ -86,8 +86,11 @@ const RESOURCES = {
 	postHistoryImport: { name: 'Post History Import', plural: 'post history imports' },
 	reddit: { name: 'Reddit', brands: ['Reddit'] },
 	slack: { name: 'Slack', brands: ['Slack'] },
+	snapchat: { name: 'Snapchat', brands: ['Snapchat'] },
 	socialAccount: { name: 'Social Account', plural: 'social accounts' },
 	team: { name: 'Team', plural: 'teams' },
+	// The product name only looks plural to n8n's lint.
+	threads: { name: 'Threads', brands: ['Threads'], pluralName: true },
 	tiktok: { name: 'TikTok', brands: ['TikTok'] },
 	twitter: { name: 'X (Twitter)', brands: ['Twitter/X', 'Twitter', 'X'] },
 	upload: { name: 'Upload', plural: 'uploads' },
@@ -432,7 +435,9 @@ function sentenceCaseAction(summary, brands = []) {
 		text = text.replace(new RegExp(`\\b${escaped}\\b`, 'g'), ' ');
 	}
 	text = text.replace(/\//g, ' or ').replace(/&/g, ' and ');
+	// n8n's lint rejects apostrophes, so "the team's account" becomes "the team account".
 	const words = text
+		.replace(/'s\b/g, '')
 		.replace(/[^A-Za-z0-9 ]+/g, ' ')
 		.split(/\s+/)
 		.filter(Boolean)
@@ -441,9 +446,14 @@ function sentenceCaseAction(summary, brands = []) {
 			if (/^[A-Z0-9]+$/.test(word) && word.length > 1) return word;
 			return word.toLowerCase();
 		});
-	// Dropping a brand can leave "a" in front of a vowel ("a TikTok account" -> "a account").
+	// Dropping a brand can break the article ("a TikTok account" -> "a account", "an Instagram invite" -> "an invite").
 	return words
-		.map((word, i) => (word === 'a' && /^[aeiou]/i.test(words[i + 1] ?? '') ? 'an' : word))
+		.map((word, i) => {
+			const next = words[i + 1] ?? '';
+			if (word === 'a' && /^[aeiou]/i.test(next)) return 'an';
+			if (word === 'an' && /^[b-df-hj-np-tv-z]/i.test(next)) return 'a';
+			return word;
+		})
 		.join(' ');
 }
 
@@ -751,7 +761,7 @@ function jsonSchemaOf(content, type) {
 
 /**
  * Finds how a list operation pages: offset + limit, page number + page size, or a page token
- * returned as `nextPageToken`. Returns the spec for the executor and the query parameters it owns.
+ * returned as `nextPageToken` (or a `cursor` returned as `nextCursor`). Returns the spec for the executor and the query parameters it owns.
  */
 function detectPagination(queryParams, responseSchema) {
 	const param = (name) => queryParams.find((p) => p.name === name);
@@ -785,6 +795,20 @@ function detectPagination(queryParams, responseSchema) {
 		return {
 			params: owned('pageToken', ...(size ? ['pageSize'] : [])),
 			spec: { type: 'token', ...base, pageSize: sizeOf(size), ...(size ? { sizeParam: 'pageSize' } : {}) },
+		};
+	}
+	if (param('cursor') && root.properties?.nextCursor) {
+		const size = param('limit');
+		return {
+			params: owned(...(size ? ['limit'] : [])),
+			spec: {
+				type: 'token',
+				...base,
+				pageSize: sizeOf(size),
+				...(size ? { sizeParam: 'limit' } : {}),
+				tokenParam: 'cursor',
+				nextTokenKey: 'nextCursor',
+			},
 		};
 	}
 	return undefined;
@@ -1218,6 +1242,19 @@ export const ${resource}Properties: INodeProperties[] = ${toTs(properties)};
 	fs.writeFileSync(path.join(OUT_DIR, `${resource}.ts`), source);
 }
 
+function allowPluralNames(text, resources) {
+	return resources
+		.filter((r) => RESOURCES[r].pluralName)
+		.reduce(
+			(out, r) =>
+				out.replace(
+					new RegExp(`^(\\t+)(name: ${quote(RESOURCES[r].name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},)$`, 'm'),
+					'$1// eslint-disable-next-line n8n-nodes-base/node-param-resource-with-plural-option\n$1$2',
+				),
+			text,
+		);
+}
+
 function writeIndex(resources) {
 	const resourceProperty = {
 		displayName: 'Resource',
@@ -1242,7 +1279,7 @@ ${resources.map((r) => `\t${r}: ${r}Operations,`).join('\n')}
 };
 
 export const nodeProperties: INodeProperties[] = [
-\t${toTs(resourceProperty, 1)},
+\t${allowPluralNames(toTs(resourceProperty, 1), resources)},
 ${resources.map((r) => `\t...${r}Properties,`).join('\n')}
 ];
 `;

@@ -505,6 +505,7 @@ export const youtubeProperties: INodeProperties[] = [
 			},
 		},
 		default: '',
+		placeholder: 'https://example.com',
 	},
 	{
 		displayName: 'Post ID',

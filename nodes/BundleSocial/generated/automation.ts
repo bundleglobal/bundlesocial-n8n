@@ -797,6 +797,13 @@ export const automationProperties: INodeProperties[] = [
 						default: 'INSTAGRAM',
 					},
 					{
+						displayName: 'Platform Post ID',
+						name: 'platformPostId',
+						type: 'string',
+						default: '',
+						description: 'The platform\'s own ID of the post to cover, for posts published outside bundle.social: Instagram media ID, TikTok video ID, or Facebook post ID as <code>{pageId}_{postId}</code>. Comment triggers only. Pass this or <code>postId</code>, not both.',
+					},
+					{
 						displayName: 'Post ID',
 						name: 'postId',
 						type: 'string',
@@ -1103,6 +1110,13 @@ export const automationProperties: INodeProperties[] = [
 						default: 'INSTAGRAM',
 					},
 					{
+						displayName: 'Platform Post ID',
+						name: 'platformPostId',
+						type: 'string',
+						default: '',
+						description: 'The platform\'s own ID of the post to cover, for posts published outside bundle.social: Instagram media ID, TikTok video ID, or Facebook post ID as <code>{pageId}_{postId}</code>. Comment triggers only. Pass this or <code>postId</code>, not both.',
+					},
+					{
 						displayName: 'Post ID',
 						name: 'postId',
 						type: 'string',
@@ -1366,6 +1380,13 @@ export const automationProperties: INodeProperties[] = [
 							},
 						],
 						default: 'INSTAGRAM',
+					},
+					{
+						displayName: 'Platform Post ID',
+						name: 'platformPostId',
+						type: 'string',
+						default: '',
+						description: 'The platform\'s own ID of the post to cover, for posts published outside bundle.social: Instagram media ID, TikTok video ID, or Facebook post ID as <code>{pageId}_{postId}</code>. Comment triggers only. Pass this or <code>postId</code>, not both.',
 					},
 					{
 						displayName: 'Post ID',

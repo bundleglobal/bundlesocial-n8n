@@ -3,6 +3,55 @@ import type { INodeProperties } from 'n8n-workflow';
 import type { OperationSpec } from '../shared/types';
 
 export const commentOperations: Record<string, OperationSpec> = {
+	discoverThreads: {
+		method: 'GET',
+		path: '/api/v1/comment/discover/threads',
+		params: [
+			{
+				name: 'teamId',
+				in: 'query',
+				key: 'teamId',
+			},
+			{
+				name: 'q',
+				in: 'query',
+				key: 'q',
+			},
+			{
+				name: 'options',
+				in: 'queryMerge',
+				shape: {
+					kind: 'object',
+					fields: {
+						since: {
+							kind: 'date',
+						},
+						until: {
+							kind: 'date',
+						},
+					},
+				},
+			},
+		],
+	},
+	discoverThreadsMentions: {
+		method: 'GET',
+		path: '/api/v1/comment/discover/threads/mentions',
+		params: [
+			{
+				name: 'teamId',
+				in: 'query',
+				key: 'teamId',
+			},
+			{
+				name: 'options',
+				in: 'queryMerge',
+				shape: {
+					kind: 'object',
+				},
+			},
+		],
+	},
 	get: {
 		method: 'GET',
 		path: '/api/v1/comment/{id}',
@@ -334,6 +383,18 @@ export const commentProperties: INodeProperties[] = [
 				action: 'Delete comment',
 			},
 			{
+				name: 'Discover Threads',
+				value: 'discoverThreads',
+				description: 'Search public Threads posts by keyword or topic tag with the team\'s connected Threads account',
+				action: 'Search public threads posts to reply to',
+			},
+			{
+				name: 'Discover Threads Mentions',
+				value: 'discoverThreadsMentions',
+				description: 'Lists public Threads posts in which other accounts tagged the team\'s connected Threads account, newest first',
+				action: 'List threads posts that mention the account',
+			},
+			{
 				name: 'Get',
 				value: 'get',
 				description: 'Retrieve a single comment you created through bundle.social, including its publishing status and any error details',
@@ -359,6 +420,178 @@ export const commentProperties: INodeProperties[] = [
 			},
 		],
 		default: 'create',
+	},
+	{
+		displayName: 'Team Name or ID',
+		name: 'teamId',
+		type: 'options',
+		required: true,
+		typeOptions: {
+			loadOptionsMethod: 'getTeams',
+		},
+		displayOptions: {
+			show: {
+				resource: ['comment'],
+				operation: ['discoverThreads'],
+			},
+		},
+		default: '',
+		description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+	},
+	{
+		displayName: 'Q',
+		name: 'q',
+		type: 'string',
+		required: true,
+		typeOptions: {
+			rows: 4,
+		},
+		displayOptions: {
+			show: {
+				resource: ['comment'],
+				operation: ['discoverThreads'],
+			},
+		},
+		default: '',
+	},
+	{
+		displayName: 'Options',
+		name: 'options',
+		type: 'collection',
+		displayOptions: {
+			show: {
+				resource: ['comment'],
+				operation: ['discoverThreads'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Author Username',
+				name: 'authorUsername',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Limit',
+				name: 'limit',
+				type: 'number',
+				typeOptions: {
+					minValue: 1,
+					maxValue: 100,
+				},
+				default: 50,
+				description: 'Max number of results to return',
+			},
+			{
+				displayName: 'Media Type',
+				name: 'mediaType',
+				type: 'options',
+				options: [
+					{
+						name: 'Text',
+						value: 'TEXT',
+					},
+					{
+						name: 'Image',
+						value: 'IMAGE',
+					},
+					{
+						name: 'Video',
+						value: 'VIDEO',
+					},
+				],
+				default: 'TEXT',
+			},
+			{
+				displayName: 'Search Mode',
+				name: 'searchMode',
+				type: 'options',
+				options: [
+					{
+						name: 'Keyword',
+						value: 'KEYWORD',
+					},
+					{
+						name: 'Tag',
+						value: 'TAG',
+					},
+				],
+				default: 'KEYWORD',
+			},
+			{
+				displayName: 'Search Type',
+				name: 'searchType',
+				type: 'options',
+				options: [
+					{
+						name: 'Top',
+						value: 'TOP',
+					},
+					{
+						name: 'Recent',
+						value: 'RECENT',
+					},
+				],
+				default: 'TOP',
+			},
+			{
+				displayName: 'Since',
+				name: 'since',
+				type: 'dateTime',
+				default: '',
+			},
+			{
+				displayName: 'Until',
+				name: 'until',
+				type: 'dateTime',
+				default: '',
+			},
+		],
+		default: {},
+		placeholder: 'Add Option',
+	},
+	{
+		displayName: 'Team Name or ID',
+		name: 'teamId',
+		type: 'options',
+		required: true,
+		typeOptions: {
+			loadOptionsMethod: 'getTeams',
+		},
+		displayOptions: {
+			show: {
+				resource: ['comment'],
+				operation: ['discoverThreadsMentions'],
+			},
+		},
+		default: '',
+		description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+	},
+	{
+		displayName: 'Options',
+		name: 'options',
+		type: 'collection',
+		displayOptions: {
+			show: {
+				resource: ['comment'],
+				operation: ['discoverThreadsMentions'],
+			},
+		},
+		options: [
+			{
+				displayName: 'Limit',
+				name: 'limit',
+				type: 'number',
+				typeOptions: {
+					minValue: 1,
+					maxValue: 100,
+				},
+				default: 50,
+				description: 'Max number of results to return',
+			},
+		],
+		default: {},
+		placeholder: 'Add Option',
 	},
 	{
 		displayName: 'Comment ID',
@@ -1372,6 +1605,12 @@ export const commentProperties: INodeProperties[] = [
 			},
 		},
 		options: [
+			{
+				displayName: 'Discovered Post ID',
+				name: 'discoveredPostId',
+				type: 'string',
+				default: '',
+			},
 			{
 				displayName: 'Fetched Parent Comment ID',
 				name: 'fetchedParentCommentId',

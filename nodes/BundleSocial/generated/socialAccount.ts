@@ -1449,6 +1449,13 @@ export const socialAccountProperties: INodeProperties[] = [
 				description: 'Whether portal routes TikTok authorization through logout to request a fresh login session. Experimental. TikTok only.',
 			},
 			{
+				displayName: 'TikTok Shop',
+				name: 'tiktokShop',
+				type: 'boolean',
+				default: false,
+				description: 'Whether the portal also offers to link TikTok Shop once TikTok is connected, so the creator can publish shoppable videos (data. TikTok only. TIKTOK.shopProduct). TikTok Shop serves US and Southeast Asia creators, not the UK or the EU.',
+			},
+			{
 				displayName: 'User Logo URL',
 				name: 'userLogoUrl',
 				type: 'string',

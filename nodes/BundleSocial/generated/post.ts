@@ -248,6 +248,9 @@ export const postOperations: Record<string, OperationSpec> = {
 						musicSoundInfo: {
 							kind: 'object',
 						},
+						shopProduct: {
+							kind: 'object',
+						},
 					},
 				},
 			},
@@ -260,6 +263,11 @@ export const postOperations: Record<string, OperationSpec> = {
 					fields: {
 						uploadIds: {
 							kind: 'list',
+						},
+						mediaItems: {
+							kind: 'items',
+							multiple: true,
+							merge: 'additionalFields',
 						},
 						poll: {
 							kind: 'object',
@@ -363,12 +371,6 @@ export const postOperations: Record<string, OperationSpec> = {
 						uploadIds: {
 							kind: 'list',
 						},
-						eventStartDate: {
-							kind: 'date',
-						},
-						eventEndDate: {
-							kind: 'date',
-						},
 					},
 				},
 			},
@@ -381,6 +383,9 @@ export const postOperations: Record<string, OperationSpec> = {
 					fields: {
 						uploadIds: {
 							kind: 'list',
+						},
+						linkStickerPlacement: {
+							kind: 'object',
 						},
 					},
 				},
@@ -642,6 +647,9 @@ export const postOperations: Record<string, OperationSpec> = {
 						musicSoundInfo: {
 							kind: 'object',
 						},
+						shopProduct: {
+							kind: 'object',
+						},
 					},
 				},
 			},
@@ -654,6 +662,11 @@ export const postOperations: Record<string, OperationSpec> = {
 					fields: {
 						uploadIds: {
 							kind: 'list',
+						},
+						mediaItems: {
+							kind: 'items',
+							multiple: true,
+							merge: 'additionalFields',
 						},
 						poll: {
 							kind: 'object',
@@ -757,12 +770,6 @@ export const postOperations: Record<string, OperationSpec> = {
 						uploadIds: {
 							kind: 'list',
 						},
-						eventStartDate: {
-							kind: 'date',
-						},
-						eventEndDate: {
-							kind: 'date',
-						},
 					},
 				},
 			},
@@ -775,6 +782,9 @@ export const postOperations: Record<string, OperationSpec> = {
 					fields: {
 						uploadIds: {
 							kind: 'list',
+						},
+						linkStickerPlacement: {
+							kind: 'object',
 						},
 					},
 				},
@@ -1590,6 +1600,13 @@ export const postProperties: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Is AI Generated',
+				name: 'isAiGenerated',
+				type: 'boolean',
+				default: false,
+				description: 'Whether the video was created or edited with AI. Adds Facebook\'s AI disclosure. Only for type REEL.',
+			},
+			{
 				displayName: 'Link',
 				name: 'link',
 				type: 'string',
@@ -2105,6 +2122,18 @@ export const postProperties: INodeProperties[] = [
 				default: '',
 			},
 			{
+				displayName: 'Location ID',
+				name: 'locationId',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Location Name',
+				name: 'locationName',
+				type: 'string',
+				default: '',
+			},
+			{
 				displayName: 'Media Items',
 				name: 'mediaItems',
 				type: 'fixedCollection',
@@ -2407,6 +2436,28 @@ export const postProperties: INodeProperties[] = [
 				default: 'SELF_ONLY',
 			},
 			{
+				displayName: 'Shop Product',
+				name: 'shopProduct',
+				type: 'collection',
+				options: [
+					{
+						displayName: 'ID',
+						name: 'id',
+						type: 'string',
+						default: '',
+					},
+					{
+						displayName: 'Anchor Title',
+						name: 'anchorTitle',
+						type: 'string',
+						default: '',
+					},
+				],
+				default: {},
+				placeholder: 'Add Field',
+				description: 'TikTok Shop product linked to a shoppable video',
+			},
+			{
 				displayName: 'Text',
 				name: 'text',
 				type: 'string',
@@ -2499,6 +2550,46 @@ export const postProperties: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'Optional URL for LinkedIn article preview post',
+			},
+			{
+				displayName: 'Media Items',
+				name: 'mediaItems',
+				type: 'fixedCollection',
+				typeOptions: {
+					multipleValues: true,
+				},
+				options: [
+					{
+						displayName: 'Media Item',
+						name: 'values',
+						values: [
+							{
+								displayName: 'Upload ID',
+								name: 'uploadId',
+								type: 'string',
+								required: true,
+								default: '',
+							},
+							{
+								displayName: 'Additional Fields',
+								name: 'additionalFields',
+								type: 'collection',
+								placeholder: 'Add Field',
+								default: {},
+								options: [
+									{
+										displayName: 'Alt Text',
+										name: 'altText',
+										type: 'string',
+										default: '',
+									},
+								],
+							},
+						],
+					},
+				],
+				default: {},
+				placeholder: 'Add Item',
 			},
 			{
 				displayName: 'Media Title',
@@ -3134,13 +3225,13 @@ export const postProperties: INodeProperties[] = [
 			{
 				displayName: 'Event End Date',
 				name: 'eventEndDate',
-				type: 'dateTime',
+				type: 'string',
 				default: '',
 			},
 			{
 				displayName: 'Event Start Date',
 				name: 'eventStartDate',
-				type: 'dateTime',
+				type: 'string',
 				default: '',
 			},
 			{
@@ -3231,6 +3322,39 @@ export const postProperties: INodeProperties[] = [
 			{
 				displayName: 'Description',
 				name: 'description',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Link',
+				name: 'link',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Link Sticker Placement',
+				name: 'linkStickerPlacement',
+				type: 'collection',
+				options: [
+					{
+						displayName: 'Center X',
+						name: 'centerX',
+						type: 'number',
+						default: 0,
+					},
+					{
+						displayName: 'Center Y',
+						name: 'centerY',
+						type: 'number',
+						default: 0,
+					},
+				],
+				default: {},
+				placeholder: 'Add Field',
+			},
+			{
+				displayName: 'Link Sticker Text',
+				name: 'linkStickerText',
 				type: 'string',
 				default: '',
 			},
@@ -4339,6 +4463,13 @@ export const postProperties: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Is AI Generated',
+				name: 'isAiGenerated',
+				type: 'boolean',
+				default: false,
+				description: 'Whether the video was created or edited with AI. Adds Facebook\'s AI disclosure. Only for type REEL.',
+			},
+			{
 				displayName: 'Link',
 				name: 'link',
 				type: 'string',
@@ -4856,6 +4987,18 @@ export const postProperties: INodeProperties[] = [
 				default: '',
 			},
 			{
+				displayName: 'Location ID',
+				name: 'locationId',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Location Name',
+				name: 'locationName',
+				type: 'string',
+				default: '',
+			},
+			{
 				displayName: 'Media Items',
 				name: 'mediaItems',
 				type: 'fixedCollection',
@@ -5159,6 +5302,28 @@ export const postProperties: INodeProperties[] = [
 				default: 'SELF_ONLY',
 			},
 			{
+				displayName: 'Shop Product',
+				name: 'shopProduct',
+				type: 'collection',
+				options: [
+					{
+						displayName: 'ID',
+						name: 'id',
+						type: 'string',
+						default: '',
+					},
+					{
+						displayName: 'Anchor Title',
+						name: 'anchorTitle',
+						type: 'string',
+						default: '',
+					},
+				],
+				default: {},
+				placeholder: 'Add Field',
+				description: 'TikTok Shop product linked to a shoppable video',
+			},
+			{
 				displayName: 'Text',
 				name: 'text',
 				type: 'string',
@@ -5252,6 +5417,46 @@ export const postProperties: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'Optional URL for LinkedIn article preview post',
+			},
+			{
+				displayName: 'Media Items',
+				name: 'mediaItems',
+				type: 'fixedCollection',
+				typeOptions: {
+					multipleValues: true,
+				},
+				options: [
+					{
+						displayName: 'Media Item',
+						name: 'values',
+						values: [
+							{
+								displayName: 'Upload ID',
+								name: 'uploadId',
+								type: 'string',
+								required: true,
+								default: '',
+							},
+							{
+								displayName: 'Additional Fields',
+								name: 'additionalFields',
+								type: 'collection',
+								placeholder: 'Add Field',
+								default: {},
+								options: [
+									{
+										displayName: 'Alt Text',
+										name: 'altText',
+										type: 'string',
+										default: '',
+									},
+								],
+							},
+						],
+					},
+				],
+				default: {},
+				placeholder: 'Add Item',
 			},
 			{
 				displayName: 'Media Title',
@@ -5894,13 +6099,13 @@ export const postProperties: INodeProperties[] = [
 			{
 				displayName: 'Event End Date',
 				name: 'eventEndDate',
-				type: 'dateTime',
+				type: 'string',
 				default: '',
 			},
 			{
 				displayName: 'Event Start Date',
 				name: 'eventStartDate',
-				type: 'dateTime',
+				type: 'string',
 				default: '',
 			},
 			{
@@ -5992,6 +6197,39 @@ export const postProperties: INodeProperties[] = [
 			{
 				displayName: 'Description',
 				name: 'description',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Link',
+				name: 'link',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Link Sticker Placement',
+				name: 'linkStickerPlacement',
+				type: 'collection',
+				options: [
+					{
+						displayName: 'Center X',
+						name: 'centerX',
+						type: 'number',
+						default: 0,
+					},
+					{
+						displayName: 'Center Y',
+						name: 'centerY',
+						type: 'number',
+						default: 0,
+					},
+				],
+				default: {},
+				placeholder: 'Add Field',
+			},
+			{
+				displayName: 'Link Sticker Text',
+				name: 'linkStickerText',
 				type: 'string',
 				default: '',
 			},
