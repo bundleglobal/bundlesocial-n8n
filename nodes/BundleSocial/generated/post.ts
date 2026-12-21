@@ -205,6 +205,9 @@ export const postOperations: Record<string, OperationSpec> = {
 						musicSoundInfo: {
 							kind: 'object',
 						},
+						poll: {
+							kind: 'object',
+						},
 					},
 				},
 			},
@@ -602,6 +605,9 @@ export const postOperations: Record<string, OperationSpec> = {
 							kind: 'list',
 						},
 						musicSoundInfo: {
+							kind: 'object',
+						},
+						poll: {
 							kind: 'object',
 						},
 					},
@@ -1866,6 +1872,13 @@ export const postProperties: INodeProperties[] = [
 				description: 'Whether to enable the native "Paid partnership" disclosure label',
 			},
 			{
+				displayName: 'Is Poll Duration Extended',
+				name: 'isPollDurationExtended',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to keep the poll open longer than the default',
+			},
+			{
 				displayName: 'Location ID',
 				name: 'locationId',
 				type: 'string',
@@ -1911,6 +1924,44 @@ export const postProperties: INodeProperties[] = [
 				default: {},
 				placeholder: 'Add Field',
 				description: 'Information about the Instagram audio asset used for Reels publishing',
+			},
+			{
+				displayName: 'Poll',
+				name: 'poll',
+				type: 'collection',
+				options: [
+					{
+						displayName: 'Option A',
+						name: 'optionA',
+						type: 'string',
+						default: '',
+						description: 'First poll option (required)',
+					},
+					{
+						displayName: 'Option B',
+						name: 'optionB',
+						type: 'string',
+						default: '',
+						description: 'Second poll option (required)',
+					},
+					{
+						displayName: 'Option C',
+						name: 'optionC',
+						type: 'string',
+						default: '',
+						description: 'Third poll option (optional)',
+					},
+					{
+						displayName: 'Option D',
+						name: 'optionD',
+						type: 'string',
+						default: '',
+						description: 'Fourth poll option (optional)',
+					},
+				],
+				default: {},
+				placeholder: 'Add Field',
+				description: 'A caption poll; the caption is the question',
 			},
 			{
 				displayName: 'Share to Feed',
@@ -4730,6 +4781,13 @@ export const postProperties: INodeProperties[] = [
 				description: 'Whether to enable the native "Paid partnership" disclosure label',
 			},
 			{
+				displayName: 'Is Poll Duration Extended',
+				name: 'isPollDurationExtended',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to keep the poll open longer than the default',
+			},
+			{
 				displayName: 'Location ID',
 				name: 'locationId',
 				type: 'string',
@@ -4775,6 +4833,44 @@ export const postProperties: INodeProperties[] = [
 				default: {},
 				placeholder: 'Add Field',
 				description: 'Information about the Instagram audio asset used for Reels publishing',
+			},
+			{
+				displayName: 'Poll',
+				name: 'poll',
+				type: 'collection',
+				options: [
+					{
+						displayName: 'Option A',
+						name: 'optionA',
+						type: 'string',
+						default: '',
+						description: 'First poll option (required)',
+					},
+					{
+						displayName: 'Option B',
+						name: 'optionB',
+						type: 'string',
+						default: '',
+						description: 'Second poll option (required)',
+					},
+					{
+						displayName: 'Option C',
+						name: 'optionC',
+						type: 'string',
+						default: '',
+						description: 'Third poll option (optional)',
+					},
+					{
+						displayName: 'Option D',
+						name: 'optionD',
+						type: 'string',
+						default: '',
+						description: 'Fourth poll option (optional)',
+					},
+				],
+				default: {},
+				placeholder: 'Add Field',
+				description: 'A caption poll; the caption is the question',
 			},
 			{
 				displayName: 'Share to Feed',
