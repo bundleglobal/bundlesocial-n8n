@@ -1,3 +1,10 @@
+# [1.6.0](https://github.com/bundleglobal/bundlesocial-n8n/compare/v1.5.0...v1.6.0) (2026-12-21)
+
+
+### Features
+
+* Instagram caption polls ([#8](https://github.com/bundleglobal/bundlesocial-n8n/issues/8)) ([7a78f6a](https://github.com/bundleglobal/bundlesocial-n8n/commit/7a78f6a1e4be97421eb4fd7b14bbc73ca7725529))
+
 # [1.5.0](https://github.com/bundleglobal/bundlesocial-n8n/compare/v1.4.0...v1.5.0) (2026-12-17)
 
 
