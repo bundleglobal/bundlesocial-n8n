@@ -426,7 +426,7 @@ The node can be attached to an AI Agent as a tool. On self-hosted n8n set `N8N_C
 </details>
 
 <details>
-<summary><b>Threads</b> (6)</summary>
+<summary><b>Threads (Meta)</b> (6)</summary>
 
 | Operation | Endpoint |
 |---|---|
