@@ -1,3 +1,10 @@
+## [1.6.1](https://github.com/bundleglobal/bundlesocial-n8n/compare/v1.6.0...v1.6.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* show the Threads resource as Threads (Meta) ([#9](https://github.com/bundleglobal/bundlesocial-n8n/issues/9)) ([22d5803](https://github.com/bundleglobal/bundlesocial-n8n/commit/22d58038d01886235479a25001817a71ea8a147e))
+
 # [1.6.0](https://github.com/bundleglobal/bundlesocial-n8n/compare/v1.5.0...v1.6.0) (2026-12-21)
 
 
