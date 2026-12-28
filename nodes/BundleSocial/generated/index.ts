@@ -167,8 +167,7 @@ export const nodeProperties: INodeProperties[] = [
 				value: 'team',
 			},
 			{
-				// eslint-disable-next-line n8n-nodes-base/node-param-resource-with-plural-option
-				name: 'Threads',
+				name: 'Threads (Meta)',
 				value: 'threads',
 			},
 			{

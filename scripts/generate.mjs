@@ -89,8 +89,8 @@ const RESOURCES = {
 	snapchat: { name: 'Snapchat', brands: ['Snapchat'] },
 	socialAccount: { name: 'Social Account', plural: 'social accounts' },
 	team: { name: 'Team', plural: 'teams' },
-	// The product name only looks plural to n8n's lint.
-	threads: { name: 'Threads', brands: ['Threads'], pluralName: true },
+	// n8n's lint reads a bare "Threads" as a plural resource, so the list shows it with its owner.
+	threads: { name: 'Threads', label: 'Threads (Meta)', brands: ['Threads'] },
 	tiktok: { name: 'TikTok', brands: ['TikTok'] },
 	twitter: { name: 'X (Twitter)', brands: ['Twitter/X', 'Twitter', 'X'] },
 	upload: { name: 'Upload', plural: 'uploads' },
@@ -1242,19 +1242,6 @@ export const ${resource}Properties: INodeProperties[] = ${toTs(properties)};
 	fs.writeFileSync(path.join(OUT_DIR, `${resource}.ts`), source);
 }
 
-function allowPluralNames(text, resources) {
-	return resources
-		.filter((r) => RESOURCES[r].pluralName)
-		.reduce(
-			(out, r) =>
-				out.replace(
-					new RegExp(`^(\\t+)(name: ${quote(RESOURCES[r].name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},)$`, 'm'),
-					'$1// eslint-disable-next-line n8n-nodes-base/node-param-resource-with-plural-option\n$1$2',
-				),
-			text,
-		);
-}
-
 function writeIndex(resources) {
 	const resourceProperty = {
 		displayName: 'Resource',
@@ -1262,7 +1249,7 @@ function writeIndex(resources) {
 		type: 'options',
 		noDataExpression: true,
 		options: sortIfLong(
-			resources.map((r) => ({ name: RESOURCES[r].name, value: r })),
+			resources.map((r) => ({ name: RESOURCES[r].label ?? RESOURCES[r].name, value: r })),
 			'name',
 		),
 		default: 'post',
@@ -1279,7 +1266,7 @@ ${resources.map((r) => `\t${r}: ${r}Operations,`).join('\n')}
 };
 
 export const nodeProperties: INodeProperties[] = [
-\t${allowPluralNames(toTs(resourceProperty, 1), resources)},
+\t${toTs(resourceProperty, 1)},
 ${resources.map((r) => `\t...${r}Properties,`).join('\n')}
 ];
 `;
@@ -1300,7 +1287,7 @@ function updateReadme(byResource, resources) {
 		'',
 	];
 	for (const resource of [...resources].sort((a, b) => RESOURCES[a].name.localeCompare(RESOURCES[b].name))) {
-		lines.push(`<details>\n<summary><b>${RESOURCES[resource].name}</b> (${byResource[resource].length})</summary>\n`);
+		lines.push(`<details>\n<summary><b>${RESOURCES[resource].label ?? RESOURCES[resource].name}</b> (${byResource[resource].length})</summary>\n`);
 		lines.push('| Operation | Endpoint |', '|---|---|');
 		for (const op of [...byResource[resource]].sort((a, b) => a.option.name.localeCompare(b.option.name))) {
 			lines.push(`| ${op.option.name} | \`${op.method} ${op.apiPath}\` |`);
